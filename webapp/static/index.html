@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gym Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Telegram Mini App SDK (oddiy brauzerda bo'sh ishlaydi) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Tailwind (CDN, build kerak emas) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { brand: "#ff7424", ink: "#1e2330" },
+          fontFamily: { sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
+          screens: { desk: "1100px" },
+        },
+      },
+    };
+  </script>
+
+  <!-- React + htm (CDN, JSX/Babel kerak emas) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1",
+        "htm": "https://esm.sh/htm@3.1.1"
+      }
+    }
+  </script>
+
+  <style>
+    /* Tema o'zgaruvchilari: yorug' (standart) va qorong'u (html.dark) */
+    html {
+      --panel: rgba(255, 255, 255, .52);
+      --panel-border: rgba(255, 255, 255, .75);
+      --glass2: rgba(255, 255, 255, .6);
+      --text: #1c1917;
+      --dim: rgba(28, 25, 23, .6);
+      --search: rgba(255, 255, 255, .85);
+      --nav: rgba(28, 25, 23, .65);
+      --overlay: rgba(255, 255, 255, .12);
+    }
+    html.dark {
+      --panel: rgba(64, 60, 58, .58);
+      --panel-border: rgba(255, 255, 255, .10);
+      --glass2: rgba(255, 255, 255, .07);
+      --text: #ffffff;
+      --dim: rgba(255, 255, 255, .62);
+      --search: rgba(16, 16, 20, .80);
+      --nav: rgba(255, 255, 255, .78);
+      --overlay: rgba(18, 14, 12, .28);
+    }
+    html, body { height: 100%; margin: 0; }
+    body { color: var(--text); font-size: 12px; line-height: 1.4; }
+
+    /* Fon: /static/assets/bg.jpg qo'ysangiz o'sha chiqadi, bo'lmasa gradient */
+    .bg-room {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        linear-gradient(var(--overlay), var(--overlay)),
+        url("/static/assets/bg.jpg") center / cover no-repeat,
+        radial-gradient(640px 460px at 6% 58%, rgba(236, 212, 178, .9), transparent 70%),
+        radial-gradient(640px 420px at 96% 34%, rgba(46, 34, 28, .85), transparent 72%),
+        radial-gradient(620px 340px at 50% -8%, rgba(246, 238, 226, .95), transparent 70%),
+        linear-gradient(180deg, #b9a68c 0%, #8d7660 45%, #5a493c 100%);
+    }
+    /* Shisha panellar */
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(30px) saturate(1.15);
+      -webkit-backdrop-filter: blur(30px) saturate(1.15);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .22);
+    }
+    .bg-g2 { background: var(--glass2); }
+    .bg-search { background: var(--search); }
+    .t-dim { color: var(--dim); }
+    .c-nav { color: var(--nav); }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <div class="bg-room" aria-hidden="true"></div>
+  <div id="root"></div>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
